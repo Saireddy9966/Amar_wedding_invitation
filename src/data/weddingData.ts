@@ -6,6 +6,7 @@ export interface PhotoItem {
   caption: string;
   subcaption: string;
   aspect: 'portrait' | 'landscape';
+  objectPosition?: string;
 }
 
 export const WEDDING_DATA = {
@@ -104,6 +105,37 @@ export const WEDDING_DATA = {
       caption: 'A Sacred Union',
       subcaption: 'Two souls bound in love, grace, and timeless Telugu tradition',
       aspect: 'portrait',
+      objectPosition: 'object-top',
+    },
+    {
+      id: 'couple-gaze',
+      src: '/images/couple-gaze.webp',
+      fallbackSrc: '/images/couple-gaze.jpg',
+      alt: 'Dr. Amareshwar and Chandana holding hands and gazing at each other before the Lord Shiva and Goddess Parvati backdrop',
+      caption: 'Eyes Full of Forever',
+      subcaption: 'Standing hand in hand before the eternal grace of Lord Shiva & Goddess Parvati',
+      aspect: 'portrait',
+      objectPosition: 'object-[50%_28%]',
+    },
+    {
+      id: 'couple-ritual',
+      src: '/images/couple-ritual.webp',
+      fallbackSrc: '/images/couple-ritual.jpg',
+      alt: 'Dr. Amareshwar and Chandana holding the auspicious green-and-gold ceremonial mirror platter under the floral mandapam',
+      caption: 'Auspicious Beginnings',
+      subcaption: 'Holding the sacred wedding platter amidst floral blessings and cherished traditions',
+      aspect: 'portrait',
+      objectPosition: 'object-top',
+    },
+    {
+      id: 'couple-garlands',
+      src: '/images/couple-garlands.webp',
+      fallbackSrc: '/images/couple-garlands.jpg',
+      alt: 'Dr. Amareshwar and Chandana smiling together while holding fresh rose and jasmine wedding garlands',
+      caption: 'Garlands of Love',
+      subcaption: 'Exchanging fragrant rose and jasmine garlands beneath the mandapam canopy',
+      aspect: 'portrait',
+      objectPosition: 'object-top',
     },
     {
       id: 'groom-portrait',
@@ -113,6 +145,7 @@ export const WEDDING_DATA = {
       caption: 'Chi. Dr. Amareshwar',
       subcaption: 'The Groom',
       aspect: 'portrait',
+      objectPosition: 'object-top',
     },
     {
       id: 'bride-portrait',
@@ -122,6 +155,7 @@ export const WEDDING_DATA = {
       caption: 'Chi. La. Sow. Chandana',
       subcaption: 'The Bride',
       aspect: 'portrait',
+      objectPosition: 'object-top',
     },
   ] as PhotoItem[],
 };

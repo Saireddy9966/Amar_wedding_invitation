@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Camera, ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { PhotoItem, WEDDING_DATA } from '../data/weddingData';
-import { OrnamentalDivider } from './artwork/TraditionalArt';
+import { CornerFiligree, OrnamentalDivider } from './artwork/TraditionalArt';
 
 export const GallerySection: React.FC = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -75,22 +75,29 @@ export const GallerySection: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* Masonry-Inspired Responsive Grid */}
+        {/* Editorial Royal Masonry Grid */}
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
           {photos.map((photo, index) => {
-            // Landscape photo spans wider, vertical couple & portraits interlock cleanly
+            // Row 1: landscape + vertical couple (7 + 5 cols)
+            // Row 2: ceremony couple triptych (4 + 4 + 4 cols)
+            // Row 3: groom & bride portraits (6 + 6 cols)
             const colSpan =
               index === 0
                 ? 'sm:col-span-2 lg:col-span-7'
                 : index === 1
                 ? 'lg:col-span-5'
+                : index >= 2 && index <= 4
+                ? 'lg:col-span-4'
                 : 'lg:col-span-6';
             const aspectClass =
               photo.aspect === 'landscape'
                 ? 'aspect-[3/2]'
                 : index === 1
                 ? 'aspect-[3/4] sm:aspect-[4/5] lg:aspect-[10/9]'
+                : index >= 2 && index <= 4
+                ? 'aspect-[3/4]'
                 : 'aspect-[3/4] sm:aspect-[4/5]';
+            const objectPositionClass = photo.objectPosition ?? 'object-top';
 
             return (
               <motion.figure
@@ -98,13 +105,16 @@ export const GallerySection: React.FC = () => {
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.65, delay: index * 0.08 }}
-                className={`${colSpan} group relative overflow-hidden rounded-2xl border border-gold/50 bg-maroon/70 p-2 shadow-royal`}
+                transition={{ duration: 0.65, delay: Math.min(index, 4) * 0.08 }}
+                className={`${colSpan} royal-card-frame group relative overflow-hidden rounded-2xl bg-maroon/75 p-2 transition-all duration-500 hover:border-gold-bright/85 hover:shadow-gold-lg`}
               >
+                <CornerFiligree className="pointer-events-none absolute left-1.5 top-1.5 z-20 h-7 w-7 opacity-60 transition-opacity duration-300 group-hover:opacity-100" />
+                <CornerFiligree className="pointer-events-none absolute bottom-1.5 right-1.5 z-20 h-7 w-7 opacity-60 transition-opacity duration-300 group-hover:opacity-100" flipX flipY />
+
                 <button
                   type="button"
                   onClick={() => setSelectedIndex(index)}
-                  className="relative block w-full overflow-hidden rounded-xl text-left focus:outline-none focus:ring-2 focus:ring-gold-bright"
+                  className="relative block w-full overflow-hidden rounded-xl border border-gold/40 text-left focus:outline-none focus:ring-2 focus:ring-gold-bright"
                   aria-label={`View ${photo.caption} in full screen`}
                 >
                   <div className={`relative w-full overflow-hidden ${aspectClass}`}>
@@ -114,16 +124,17 @@ export const GallerySection: React.FC = () => {
                         src={photo.fallbackSrc}
                         alt={photo.alt}
                         loading="lazy"
-                        className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                        className={`h-full w-full object-cover ${objectPositionClass} transition-transform duration-700 ease-out group-hover:scale-105`}
                       />
                     </picture>
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-maroon-deep/85 via-maroon-deep/15 to-transparent opacity-85 transition-opacity group-hover:opacity-95" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-maroon-deep/90 via-maroon-deep/20 to-transparent opacity-85 transition-opacity duration-300 group-hover:opacity-95" />
 
-                    <span className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold/60 bg-maroon-deep/75 text-gold-bright backdrop-blur-sm transition-transform group-hover:scale-110">
+                    <span className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold/65 bg-maroon-deep/80 text-gold-bright shadow-gold backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
                       <Expand className="h-4 w-4" />
                     </span>
 
                     <figcaption className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                      <div className="mb-2 h-px w-10 bg-gradient-to-r from-gold-bright to-transparent transition-all duration-500 group-hover:w-16" />
                       <p className="font-display text-sm font-bold tracking-wider text-gold-bright sm:text-base">
                         {photo.caption}
                       </p>
@@ -138,10 +149,10 @@ export const GallerySection: React.FC = () => {
           })}
         </div>
 
-        {/* Ready for Additional Wedding Memories */}
-        <div className="mt-8 flex items-center justify-center gap-2 text-center text-xs tracking-wider text-gold-pale/75 sm:text-sm">
+        {/* Gallery Summary & Future Memories Note */}
+        <div className="mt-8 flex items-center justify-center gap-2 text-center text-xs tracking-wider text-gold-pale/80 sm:text-sm">
           <Camera className="h-4 w-4 text-gold-bright" />
-          <span>More joyful wedding &amp; reception photographs will be added here soon.</span>
+          <span>{photos.length} Cherished Portraits • More wedding &amp; reception memories coming soon.</span>
         </div>
       </div>
 
@@ -205,7 +216,7 @@ export const GallerySection: React.FC = () => {
                   <img
                     src={activePhoto.fallbackSrc}
                     alt={activePhoto.alt}
-                    className="max-h-[70vh] w-auto max-w-full rounded-xl object-contain"
+                    className="max-h-[62vh] w-auto max-w-full rounded-xl object-contain sm:max-h-[66vh]"
                   />
                 </picture>
               </motion.div>
@@ -220,9 +231,9 @@ export const GallerySection: React.FC = () => {
               </button>
             </div>
 
-            {/* Caption */}
+            {/* Caption & Thumbnail Strip */}
             <div
-              className="mt-4 max-w-xl text-center"
+              className="mt-3 flex w-full max-w-2xl flex-col items-center text-center"
               onClick={(e) => e.stopPropagation()}
             >
               <p className="font-display text-base font-bold tracking-wider text-gold-bright sm:text-lg">
@@ -231,7 +242,37 @@ export const GallerySection: React.FC = () => {
               <p className="mt-1 font-playfair text-sm italic text-ivory/85">
                 {activePhoto.subcaption}
               </p>
-              <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-gold-pale/60 sm:hidden">
+
+              <div className="mt-3 flex max-w-full items-center gap-2 overflow-x-auto px-2 py-1">
+                {photos.map((thumb, idx) => {
+                  const isActive = idx === selectedIndex;
+                  return (
+                    <button
+                      key={thumb.id}
+                      type="button"
+                      onClick={() => setSelectedIndex(idx)}
+                      aria-label={`View ${thumb.caption}`}
+                      aria-current={isActive ? 'true' : undefined}
+                      className={`relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border-2 transition-all sm:h-14 sm:w-14 ${
+                        isActive
+                          ? 'scale-105 border-gold-bright shadow-gold'
+                          : 'border-gold/30 opacity-60 hover:border-gold/70 hover:opacity-100'
+                      }`}
+                    >
+                      <picture>
+                        <source srcSet={thumb.src} type="image/webp" />
+                        <img
+                          src={thumb.fallbackSrc}
+                          alt={thumb.caption}
+                          className={`h-full w-full object-cover ${thumb.objectPosition ?? 'object-top'}`}
+                        />
+                      </picture>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="mt-1.5 text-[11px] uppercase tracking-[0.2em] text-gold-pale/60 sm:hidden">
                 Swipe left or right to browse
               </p>
             </div>
